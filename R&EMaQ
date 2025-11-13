@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R&E Máq - Conserto e Manutenção</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      background: #f4f9f4;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #2d6a4f;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+    }
+    header p {
+      margin: 5px 0 0;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #2d6a4f;
+      border-bottom: 3px solid #95d5b2;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li::before {
+      content: "✔️ ";
+    }
+    .servicos ul li,
+    .venda ul li {
+      margin-bottom: 8px;
+    }
+    footer {
+      background: #1b4332;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+    .chat-box {
+      background: white;
+      border: 2px solid #95d5b2;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+    .chat-option {
+      background: #40916c;
+      color: white;
+      border: none;
+      margin: 8px 5px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .chat-option:hover {
+      background: #2d6a4f;
+    }
+    .response {
+      margin-top: 15px;
+      background: #d8f3dc;
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌿 R&E MáQ</h1>
+    <p>🔧 Especializada em conserto e manutenção de máquinas para jardim</p>
+    <p>📍 Av: Coronel Estanislau do Amaral 1535 | 📞 WhatsApp: (19) 993803667 | 📧 edersilva2327@gmail.com</p>
+  </header>
+
+  <section class="sobre">
+    <h2>⚙️ Quem Somos</h2>
+    <p>
+      A R&E Máquinas é especializada em conserto, revisão e manutenção de máquinas para jardim em geral.
+      Trabalhamos com responsabilidade, agilidade e compromisso, oferecendo o melhor atendimento e resultados de qualidade.
+    </p>
+    <p>Nosso objetivo é garantir que suas ferramentas voltem a funcionar como novas!</p>
+  </section>
+
+  <section class="servicos">
+    <h2>🛠️ Serviços</h2>
+    <p>Realizamos manutenção e conserto de:</p>
+    <ul>
+      <li>Podadeiras elétricas e a gasolina</li>
+      <li>Roçadeiras e motosserras</li>
+      <li>Sopradores e cortadores de grama</li>
+      <li>Perfuradores de solo</li>
+      <li>Trituradores e aparadores</li>
+    </ul>
+    <ul>
+      <li>Limpeza, regulagem e troca de peças</li>
+      <li>Afiação de lâminas</li>
+      <li>Revisão completa</li>
+      <li>Testes e garantia de funcionamento</li>
+    </ul>
+    <p>💡 Atendemos todos os tipos e modelos.</p>
+  </section>
+
+  <section class="venda">
+    <h2>🧰 Máquinas à Venda</h2>
+    <p>
+      Confira também nossas máquinas seminovas e revisadas, prontas para uso.
+      (Adicione aqui depois as fotos, modelos e valores quando quiser).
+    </p>
+  </section>
+
+  <section class="chat">
+    <h2>💬 Atendimento via Chat</h2>
+    <div class="chat-box">
+      <p>👋 Olá! Bem-vindo(a) à <b>R&E MáQ</b><br>Como posso te ajudar hoje?</p>
+      <button class="chat-option" onclick="responder(1)">1️⃣ Ver serviços de conserto</button>
+      <button class="chat-option" onclick="responder(2)">2️⃣ Ver máquinas à venda</button>
+      <button class="chat-option" onclick="responder(3)">3️⃣ Solicitar orçamento</button>
+      <button class="chat-option" onclick="responder(4)">4️⃣ Falar com atendente</button>
+      <div id="resposta" class="response"></div>
+    </div>
+  </section>
+
+  <section class="horario">
+    <h2>🕒 Horário de Funcionamento</h2>
+    <p>🗓️ Segunda a Sexta: 7h às 18h</p>
+    <p>📍 Local: Av: Coronel Estanislau do Amaral 1535</p>
+    <p>📞 WhatsApp: (19) 993803667</p>
+  </section>
+
+  <footer>
+    <p>© 2025 R&E MáQ - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function responder(opcao) {
+      const resposta = document.getElementById('resposta');
+      switch (opcao) {
+        case 1:
+          resposta.innerHTML =
+            "🔧 Realizamos conserto e manutenção de máquinas para jardim em geral: podadeiras, roçadeiras, motosserras e muito mais!";
+          break;
+        case 2:
+          resposta.innerHTML = "🧰 Veja nossas máquinas à venda logo abaixo 👇";
+          break;
+        case 3:
+          resposta.innerHTML =
+            "💬 Envie o modelo da sua máquina e o problema que está apresentando. Vamos preparar um orçamento pra você!";
+          break;
+        case 4:
+          resposta.innerHTML =
+            "📲 Clique aqui para falar direto no WhatsApp: <a href='[link do WhatsApp]' target='_blank'>Falar no WhatsApp</a>";
+          break;
+      }
+    }
+  </script>
+</body>
+</html>
